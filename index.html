@@ -24,7 +24,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0d151d);--ink:light-dark(#13202b,#e7edf2);--muted:light-dark(#566673,#9aabb8);
 --line:light-dark(#e1e8ee,#22303c);--panel:light-dark(#f2f6f9,#14202a);--air:light-dark(#1f6fd1,#5ea4f2);--air2:light-dark(#d9e8fb,#17314f);
---coral:light-dark(#d94d61,#ec6c7e);--ok:light-dark(#1d8a5b,#4cc38a);
+--coral:light-dark(#d94d61,#ec6c7e);--warn:light-dark(#c25e00,#f5a524);--ok:light-dark(#1d8a5b,#4cc38a);
 --skin:light-dark(#f2cfb8,#b98b74);--skin2:light-dark(#e3b49a,#a07662);--cav:light-dark(#5a1d2b,#2c0c14);--tongue:light-dark(#e0596b,#d9566a);
 --pal:light-dark(#c9506a,#c45a72);--bone:light-dark(#f7efe4,#d9cfc2);--hair:light-dark(#3a2f2b,#1d1816);--airfill:light-dark(#cfe2fa,#1f3d63)}
 :root[data-theme=light]{color-scheme:light}
@@ -91,11 +91,16 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 .bar h2{flex:1;font-size:17px}
 .prog{height:4px;background:var(--line);position:relative}
 .prog i{position:absolute;inset:0 auto 0 0;background:var(--air);width:0}
-.stage{display:grid;grid-template-rows:auto auto;gap:14px;padding:12px max(16px,env(safe-area-inset-left,0px)) 16px;max-width:1240px;width:100%;margin:0 auto;overflow:auto}
-.stage .fig{aspect-ratio:4/3;width:100%;max-height:58svh;margin:0 auto}
-.stage{align-content:start}
-.side{display:grid;gap:12px;align-content:start}
-@media(min-width:820px){.stage{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center}.side{align-content:center}}
+.stage{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:12px max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-bottom,0px));max-width:820px;width:100%;margin:0 auto;overflow:hidden;min-height:0}
+.stage .fig{width:100%;height:100%;min-height:0;transition:box-shadow .2s}
+.info{display:grid;gap:10px;align-content:start}
+.player.ending .fig{box-shadow:0 0 0 3px var(--warn)}
+.player.ending #plArc{stroke:var(--warn)}
+.player.ending .ring b{color:var(--warn);animation:tick 1s infinite}
+@keyframes tick{0%{transform:scale(1.18)}35%,100%{transform:scale(1)}}
+.player.gap .cue{color:var(--muted)}
+.endnote{font-size:14px;font-weight:600;color:var(--warn);margin:0;min-height:1.3em}
+.timer .tx{display:grid;gap:8px;min-width:0}
 .count{display:flex;gap:8px;flex-wrap:wrap}
 .chip{background:var(--air2);color:var(--air);border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px;white-space:nowrap}
 .cue{font:600 clamp(28px,5vw,42px)/1.1 Lexend,sans-serif;margin:0}
@@ -115,10 +120,9 @@ header.wrap{padding-bottom:12px}
 .row{padding:10px 12px;gap:10px}
 .row .t{display:none}
 .how{font-size:15px}
-.stage{grid-template-rows:minmax(0,1fr) auto;overflow:hidden;gap:10px;padding-top:8px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
-.stage .fig{max-height:none;height:100%;aspect-ratio:auto;min-height:0}
-.side{gap:8px}
-.cue{font-size:30px}
+.stage{gap:10px;padding-top:8px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+.info{gap:6px}
+.cue{font-size:28px}
 .csub{min-height:0;font-size:15px}
 .timer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
 .ring{width:76px;height:76px}
@@ -166,21 +170,24 @@ header.wrap{padding-bottom:12px}
     <div class="prog"><i id="plProg"></i></div>
   </div>
   <div class="stage" id="stage">
-    <div class="fig" id="plFig"></div>
-    <div class="side">
+    <div class="info">
       <div class="count" id="plCount"></div>
       <p class="cue" id="plCue">Get ready</p>
       <p class="csub" id="plSub"></p>
       <p class="ptip" id="plTip"></p>
+    </div>
+    <div class="fig" id="plFig"></div>
       <div class="timer">
         <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="8"/><circle id="plArc" cx="50" cy="50" r="44" fill="none" stroke="var(--air)" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="plSec">0</b></div>
+        <div class="tx">
+        <p class="endnote" id="plEnd" aria-live="polite"></p>
         <div class="ctrl">
           <button class="ghost" id="plPrev" aria-label="Previous step">Back</button>
           <button class="go" id="plPause">Pause</button>
           <button class="ghost" id="plNext" aria-label="Next step">Skip</button>
         </div>
+        </div>
       </div>
-    </div>
   </div>
 </div>
 <div class="player" id="summary" hidden>
@@ -214,7 +221,7 @@ const pose=o=>Object.assign({},base,o);
 const breathe=(t,per)=>{const s=Math.sin(t*2*Math.PI/per);return{ni:Math.max(0,s),no:Math.max(0,-s)}};
 
 /* ---------- exercises ---------- */
-const DEF={rest:15,ah:8,hum:8,humRest:180,humRounds:1,sets:{vowel:3,tongue:3,puff:1},voice:true,beep:true,v:2};
+const DEF={rest:15,ah:8,hum:8,humRest:180,humRounds:1,sets:{vowel:3,tongue:3,puff:1},gap:2,voice:true,beep:true,v:3};
 let S=Object.assign({},DEF,store.get('airway.settings',{}));S.sets=Object.assign({},DEF.sets,S.sets||{});if((S.v||1)<2){if(S.sets.tongue===1)S.sets.tongue=3;S.v=2}
 const EX=[
  {id:'vowel',name:'Soft palate vowel lift',targets:'Soft palate and uvula',setWord:'Set',
@@ -222,7 +229,7 @@ const EX=[
   sets:()=>S.sets.vowel,
   tips:["Use a mirror at first: the uvula (the small dangle at the back) should visibly rise on every AH.", "Make each burst short and sharp, and focus on the lift at the back rather than on loudness.", "Keep your tongue low and relaxed behind your bottom teeth so it doesn't block the view or the lift.", "If your throat gets tired or scratchy, take a sip of water and lower the volume, not the lift."],
   steps:()=>[
-   {word:'Burst',reps:10,parts:[{cue:'AH!',sub:'Short, strong burst. Lift the back of your mouth like a yawn.',dur:1.5,tick:1,say:'Short bursts. Ah.',pose:(f)=>pose({t:T.low,jaw:7,p:f<.45?PAL.lift:mix(PAL.lift,PAL.rest,.7),mo:f<.45?1:0,vm:f<.45?1:0})}]},
+   {word:'Burst',reps:10,parts:[{cue:'AH!',sub:'Short, strong burst. Lift the back of your mouth like a yawn.',dur:2,tick:1,say:'Short bursts. Ah.',pose:(f)=>pose({t:T.low,jaw:7,p:f<.45?PAL.lift:mix(PAL.lift,PAL.rest,.7),mo:f<.45?1:0,vm:f<.45?1:0})}]},
    {word:'Long AH',reps:1,parts:[
      {cue:'Breathe in',sub:'Get ready for one long AH.',dur:3,say:'Breathe in.',pose:()=>pose({ni:1})},
      {cue:'AHHHH',sub:'Hold one long, forceful AH. Keep the back of your mouth lifted tight.',dur:()=>S.ah,say:'Long ah. Keep it lifted.',pose:()=>pose({t:T.low,jaw:7,p:PAL.lift,mo:1,vm:1})}]}]},
@@ -231,7 +238,7 @@ const EX=[
   sets:()=>S.sets.tongue,
   tips:["Go slowly on the slide and keep the whole tongue in contact with the roof of your mouth the whole way, not just the tip.", "On the press, think suction: if you open your mouth slightly the tongue should stay stuck up (you may hear a click when it releases).", "Keep your teeth lightly apart and your jaw still so the tongue does the work, not the jaw.", "A spoon or clean finger on the tongue gives you something to push against if the movement feels weak."],
   steps:()=>[
-   {word:'Slide',reps:10,parts:[{cue:'Slide back',sub:'Whole tongue flat against the roof of your mouth, tip behind your upper front teeth. Keep it pressed up and pull the whole tongue back.',dur:3,tick:1,say:'Tongue slides. Whole tongue up, tip behind your top teeth, then pull it all back.',pose:(f)=>pose({t:f<.2?T.press:f<.75?mix(T.press,T.slideBack,(f-.2)/.55):mix(T.slideBack,T.press,(f-.75)/.25),p:PAL.flat,ni:.4})}]},
+   {word:'Slide',reps:10,parts:[{cue:'Slide back',sub:'Whole tongue flat against the roof of your mouth, tip behind your upper front teeth. Keep it pressed up and pull the whole tongue back.',dur:4,tick:1,say:'Tongue slides. Whole tongue up, tip behind your top teeth, then pull it all back.',pose:(f)=>pose({t:f<.2?T.press:f<.75?mix(T.press,T.slideBack,(f-.2)/.55):mix(T.slideBack,T.press,(f-.75)/.25),p:PAL.flat,ni:.4})}]},
    {word:'Press',reps:1,parts:[{cue:'Get ready',sub:'Next: press your whole tongue up.',dur:3,say:'Get ready to press.',pose:()=>pose({})},
      {cue:'Press up',sub:'Whole tongue flat against the roof of your mouth, lips closed. Push up hard.',dur:10,say:'Press your whole tongue up. Push hard.',pose:()=>pose({t:T.press,p:PAL.flat,ni:.4})}]},
    {word:'Push down',reps:1,parts:[{cue:'Get ready',sub:'Next: tip on your bottom teeth, push the back down.',dur:3,say:'Get ready to push down.',pose:()=>pose({})},
@@ -265,7 +272,14 @@ function build(ids){
    const restAfter=e.id!=='hum'&&s<n-1;
    if(restAfter)out.push({e,s,n,rest:1,st:{word:'Rest',reps:1},r:0,dur:S.rest,p:{cue:'Rest',sub:'Relax your mouth and breathe normally.',say:'Rest.',pose:()=>pose({})}});
   }});
- return out}
+ const g=[];
+ out.forEach((p,i)=>{g.push(p);const nx=out[i+1];if(!nx||p.rest||nx.rest||/^Get ready/.test(nx.p.cue))return;
+  const newEx=nx.e!==p.e,newStep=newEx||nx.si!==p.si||nx.s!==p.s,sameRep=!newStep&&nx.r===p.r;
+  if(sameRep)return; // e.g. "Breathe in" -> "AHHHH" flows straight on
+  const say=nx.firstOfStep&&nx.p.say?(newEx?nx.e.name+'. ':'')+nx.p.say:'';if(say)nx.preSaid=1;
+  g.push({e:nx.e,s:nx.s,n:nx.n,st:nx.st,si:nx.si,r:nx.r,rest:1,gap:1,next:nx,dur:newEx?S.gap+4:newStep?S.gap+2:S.gap,
+   p:{cue:newStep?'Get ready':'Relax',sub:newEx?'Next: '+nx.e.name+'. '+nx.p.sub:newStep?'Next: '+nx.p.cue+'. '+nx.p.sub:'Next: '+nx.st.word.toLowerCase()+' '+(nx.r+1)+' of '+nx.st.reps+'.',say,pose:()=>pose({})}})});
+ return g}
 const totalReps=e=>{let n=0;const k=e.sets();for(let s=0;s<k;s++)e.steps(s===k-1).forEach(st=>{if(st.count!==0)n+=st.reps});return n};
 const estimate=ids=>Math.round(build(ids).reduce((a,p)=>a+p.dur,0)/60);
 
@@ -344,6 +358,8 @@ function Scene(el){
 /* ---------- audio ---------- */
 let ac=null;
 function beep(f=880,len=.09,vol=.12){if(!S.beep)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(vol,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+len);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+len)}catch(e){}}
+function chime(){beep(660,.12,.1);setTimeout(()=>beep(990,.18,.1),120);buzz(60)}
+function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 function say(t){if(!S.voice||!t||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1;speechSynthesis.speak(u)}catch(e){}}
 
 /* ---------- history ---------- */
@@ -366,7 +382,7 @@ function renderHome(){
  $('#hist').innerHTML=H.length?H.slice(-30).reverse().map(h=>`<li><span>${esc(new Date(h.ts).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</span><span>${Object.entries(h.ex).map(([id,x])=>esc(`${byId[id]?byId[id].name.split(' ')[0]:id} ${x.sets}/${x.setsTotal} sets, ${x.reps}/${x.repsTotal} reps`)).join(' · ')}</span></li>`).join(''):'<li>No sessions yet. Your completed sets and reps will show here.</li>';
  renderSettings();
 }
-const SET=[['rest','Rest between sets',5,60,5,'s'],['ah','Long AH hold',5,10,1,'s'],['hum','Hum length',6,10,1,'s'],['humRest','Rest after humming',60,180,30,'s'],['humRounds','Humming rounds',1,2,1,''],['sets.vowel','Vowel lift sets',1,5,1,''],['sets.tongue','Tongue rounds',1,5,1,''],['sets.puff','Cheek puff sets',1,5,1,'']];
+const SET=[['gap','Pause between reps',1,6,1,'s'],['rest','Rest between sets',5,60,5,'s'],['ah','Long AH hold',5,10,1,'s'],['hum','Hum length',6,10,1,'s'],['humRest','Rest after humming',60,180,30,'s'],['humRounds','Humming rounds',1,2,1,''],['sets.vowel','Vowel lift sets',1,5,1,''],['sets.tongue','Tongue rounds',1,5,1,''],['sets.puff','Cheek puff sets',1,5,1,'']];
 const gs=k=>k.includes('.')?S.sets[k.split('.')[1]]:S[k];
 const ss=(k,v)=>{if(k.includes('.'))S.sets[k.split('.')[1]]=v;else S[k]=v;store.set('airway.settings',S)};
 function renderSettings(){
@@ -400,18 +416,21 @@ function start(ids){
  enter();
 }
 function enter(){
- const p=P.ph[P.i];P.t=0;P.lastTick=-1;
+ const p=P.ph[P.i];P.t=0;P.lastTick=-1;P.ending=false;
  $('#plName').textContent=p.e.name;
  $('#plCue').textContent=p.p.cue;$('#plSub').textContent=p.p.sub;$('#plTip').textContent='Tip: '+p.e.tips[(p.s+(p.si||0))%p.e.tips.length];
  const chips=[`${p.e.setWord} ${p.s+1} of ${p.n}`];if(!p.rest&&p.st.reps>1)chips.push(`${p.st.word} ${p.r+1} of ${p.st.reps}`);else if(!p.rest)chips.push(p.st.word);
  $('#plCount').innerHTML=chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('');
- if(p.firstOfStep||p.rest||(p.p.say&&!p.p.tick))say(p.p.say);
- if(p.p.tick&&!p.firstOfStep)beep(p.r%2?880:990);
+ const pl=$('#player');pl.classList.toggle('gap',!!p.gap);pl.classList.remove('ending');$('#plEnd').textContent='';
+ if(p.gap)$('#plCount').innerHTML=[`${p.e.setWord} ${p.s+1} of ${p.n}`,p.next.e!==(P.ph[P.i-1]||{}).e?'Next exercise':'Up next'].map(c=>`<span class="chip">${esc(c)}</span>`).join('');
+ if(!p.preSaid&&(p.firstOfStep||p.rest||(p.p.say&&!p.p.tick)))say(p.p.say);
+ const fromGap=(P.ph[P.i-1]||{}).gap;
+ if(p.p.tick&&!p.firstOfStep)beep(p.r%2?880:990);else if(fromGap)beep(990,.08,.1);
  setPause();
 }
 function finishPhase(counted){
  const p=P.ph[P.i],L=P.log[p.e.id];
- if(counted&&p.endRep)L.reps++;
+ if(counted&&p.endRep){L.reps++;chime()}
  if(counted&&!p.rest){const nx=P.ph.slice(P.i+1).find(x=>!x.rest);if(!nx||nx.e!==p.e||nx.s!==p.s)L.sets++}
  if(P.i>=P.ph.length-1){end();return}
  P.i++;enter();
@@ -447,7 +466,10 @@ function frame(now){
  const dt=Math.min(.1,(now-last)/1000);last=now;clock+=dt;
  if(P){
   const p=P.ph[P.i];
-  if(P.run){P.t+=dt;const left=p.dur-P.t;const sec=Math.ceil(left);if(p.dur>=5&&sec<=3&&sec>0&&sec!==P.lastTick){P.lastTick=sec;beep(520,.06,.08)}if(P.t>=p.dur)finishPhase(true)}
+  if(P.run){P.t+=dt;const left=p.dur-P.t;const sec=Math.ceil(left);
+   const win=p.dur>=4?3:p.dur*.4,ending=!p.gap&&left<=win&&left>0;
+   if(ending!==P.ending){P.ending=ending;$('#player').classList.toggle('ending',ending);$('#plEnd').textContent=ending?(p.endRep?'Rep ending…':p.rest?'Rest ending…':'Step ending…'):''}
+   if(!p.gap&&p.dur>=4&&sec<=3&&sec>0&&sec!==P.lastTick){P.lastTick=sec;beep(520,.06,.08);buzz(30)}if(P.t>=p.dur)finishPhase(true)}
   if(P){const q=P.ph[P.i],f=Math.min(1,P.t/q.dur);
    plRender(q.p.pose(f,P.t),reduce?1:dt,reduce?0:clock);
    $('#plSec').textContent=Math.max(0,Math.ceil(q.dur-P.t));
