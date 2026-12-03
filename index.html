@@ -203,6 +203,7 @@ const T={
  low:[110,195,126,172,166,164,200,160,225,154,237,153,232,160,220,172,205,186],
  tipUp:[108,185,120,150,162,142,200,136,224,118,234,111,238,120,224,142,205,182],
  tipBack:[108,185,120,150,160,140,176,118,190,104,184,108,198,124,216,152,205,182],
+ seal:[104,180,106,128,128,121,170,140,215,146,236,142,234,150,222,165,205,182],
  slideBack:[100,182,100,112,124,105,150,100,180,99,196,102,204,116,214,150,205,182],
  press:[100,182,100,114,126,105,170,99,222,98,237,107,238,120,222,140,205,182],
  down:[112,204,124,178,166,164,200,154,222,138,236,142,234,150,222,165,205,182]};
@@ -241,9 +242,9 @@ const EX=[
   tips:["If breathing through your nose with puffed cheeks is hard, start with 2 to 3 second holds and build up to 5.", "The seal is the back of your tongue meeting the soft palate. It keeps the puffed air in your mouth while your nose stays open for breathing.", "For more challenge, blow into a narrow coffee stirrer straw or an uninflated balloon.", "This is a gentle version of didgeridoo playing, which a 2006 clinical trial found reduced snoring and daytime sleepiness."],
   steps:()=>[
    {word:'Puff',reps:5,parts:[
-     {cue:'Breathe in',sub:'Deep breath in through your nose.',dur:3,say:'Breathe in through your nose.',pose:()=>pose({front:1,ni:1})},
-     {cue:'Puff and push',sub:'Cheeks full, push the air against closed lips. Tongue tip behind your bottom teeth, back of the tongue up against the soft palate. Keep breathing through your nose.',dur:5,say:'Puff and push. Keep breathing through your nose.',pose:(f,t)=>pose(Object.assign({front:1,ck:1},breathe(t,2.5)))},
-     {cue:'Release',sub:'Let the air go and relax.',dur:4,pose:()=>pose({front:1,mo:.6})}]}]},
+     {cue:'Breathe in',sub:'Deep breath in through your nose.',dur:3,say:'Breathe in through your nose.',pose:()=>pose({ni:1})},
+     {cue:'Puff and push',sub:'Cheeks full, push the air against closed lips. Tongue tip behind your bottom teeth, back of the tongue up against the soft palate. Keep breathing through your nose.',dur:5,say:'Puff and push. Keep breathing through your nose.',pose:(f,t)=>pose(Object.assign({t:T.seal,ck:1},breathe(t,2.5)))},
+     {cue:'Release',sub:'Let the air go and relax.',dur:4,pose:()=>pose({mo:.6})}]}]},
  {id:'hum',name:'Resonant nasal humming',targets:'Nasal airway, best before bed',setWord:'Round',
   how:['Sit calmly and breathe in slowly through your nose.','Lips closed, hum a low, gentle mmm for 6 to 10 seconds until you feel a buzz in your nose and cheeks.','5 hums in a row, then rest quietly for 3 minutes. Optionally one more round.'],
   sets:()=>S.humRounds,
@@ -262,7 +263,7 @@ function build(ids){
   for(let s=0;s<n;s++){const steps=e.steps(s===n-1);
    steps.forEach((st,si)=>{for(let r=0;r<st.reps;r++)st.parts.forEach((p,pi)=>out.push({e,s,n,st,si,r,p,dur:val(p.dur),endRep:pi===st.parts.length-1&&st.count!==0,firstOfStep:r===0&&pi===0}))});
    const restAfter=e.id!=='hum'&&s<n-1;
-   if(restAfter)out.push({e,s,n,rest:1,st:{word:'Rest',reps:1},r:0,dur:S.rest,p:{cue:'Rest',sub:'Relax your mouth and breathe normally.',say:'Rest.',pose:()=>pose({front:e.id==='puff'?1:0})}});
+   if(restAfter)out.push({e,s,n,rest:1,st:{word:'Rest',reps:1},r:0,dur:S.rest,p:{cue:'Rest',sub:'Relax your mouth and breathe normally.',say:'Rest.',pose:()=>pose({})}});
   }});
  return out}
 const totalReps=e=>{let n=0;const k=e.sets();for(let s=0;s<k;s++)e.steps(s===k-1).forEach(st=>{if(st.count!==0)n+=st.reps});return n};
@@ -276,9 +277,11 @@ const SVG=`<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid meet" aria-h
   <path fill="var(--skin)" d="M112 240L112 214C160 212 215 190 238 150L242 130C258 130 272 128 280 131C284 137 282 143 274 147C267 150 266 152 268 158C272 172 266 186 256 194C238 206 205 210 178 216C160 222 150 232 146 240Z"/>
   <path fill="var(--coral)" opacity=".55" d="M250 130C262 130 272 128 280 131C284 137 282 143 274 147C266 148 256 144 250 138Z"/>
   <rect x="238" y="130" width="10" height="17" rx="3" fill="var(--bone)"/>
+  <path class="oair" fill="var(--airfill)" opacity="0" d="M100 104L248 104L262 126L274 128L266 152L250 200L120 226L100 226Z"/>
   <path class="tg" fill="var(--tongue)" stroke="color-mix(in srgb,var(--tongue) 70%,#000)" stroke-width="1.2"/>
  </g>
  <path fill="var(--skin)" d="M0 0H235C250 20 258 45 262 70C266 80 290 92 298 104C292 112 282 114 274 114C278 118 280 122 279 126C270 128 258 127 250 126L248 104L150 104C128 104 108 106 96 116L92 240L0 240Z"/>
+ <ellipse class="ckS" cx="256" cy="138" rx="18" ry="20" fill="var(--coral)" opacity="0"/>
  <path d="M222 60q10 6 20 0" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
  <path d="M214 46q14-6 30 2" stroke="var(--hair)" stroke-width="4" stroke-linecap="round" fill="none"/>
  <path fill="var(--coral)" opacity=".55" d="M274 114C278 118 280 122 279 126C270 128 258 127 250 126L252 116C260 117 268 116 274 114Z"/>
@@ -312,7 +315,7 @@ const SVG=`<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid meet" aria-h
 function Scene(el){
  el.innerHTML=SVG;
  const q=s=>el.querySelector(s);
- const g={tg:q('.tg'),pl:q('.pl'),jaw:q('.jaw'),sv:q('.sv'),fv:q('.fv'),ckL:q('.ckL'),ckR:q('.ckR'),lips:q('.lips'),vbN:q('.vbN'),vbM:q('.vbM'),dots:q('.dots')};
+ const g={tg:q('.tg'),pl:q('.pl'),jaw:q('.jaw'),sv:q('.sv'),fv:q('.fv'),ckL:q('.ckL'),ckR:q('.ckR'),lips:q('.lips'),vbN:q('.vbN'),vbM:q('.vbM'),dots:q('.dots'),oair:q('.oair'),ckS:q('.ckS')};
  const arcs='<path d="M0 -9A9 9 0 0 1 0 9" fill="none" stroke="var(--air)" stroke-width="2.4" stroke-linecap="round"/>';
  [g.vbN,g.vbM].forEach(v=>v.innerHTML=[0,1,2].map(()=>`<g>${arcs}</g>`).join(''));
  const flows=[['ni','.fNose',1],['no','.fNose',-1],['mo','.fMouth',1]],fflows=[['ni','.fNL',1],['ni','.fNR',1],['no','.fNL',-1],['no','.fNR',-1],['mo','.fML',1]];
@@ -331,6 +334,7 @@ function Scene(el){
   const c=d.ck;
   g.ckL.setAttribute('transform',`translate(${114-9*c} 164) scale(${1+.38*c}) translate(-114 -164)`);
   g.ckR.setAttribute('transform',`translate(${206+9*c} 164) scale(${1+.38*c}) translate(-206 -164)`);
+  g.oair.setAttribute('opacity',(.9*c).toFixed(3));g.ckS.setAttribute('opacity',(.35*c).toFixed(3));g.ckS.setAttribute('transform',`translate(${256+6*c} 138) scale(${1+.3*c}) translate(-256 -138)`);
   g.lips.setAttribute('transform',`translate(160 190) scale(${1-.22*c} ${1+.25*c}) translate(-160 -190)`);
   [[g.vbN,d.vn],[g.vbM,d.vm]].forEach(([v,a])=>[...v.children].forEach((ch,i)=>{const ph=(time*1.4+i/3)%1;ch.setAttribute('transform',`scale(${.7+ph*1.8})`);ch.setAttribute('opacity',(a*(1-ph)).toFixed(3))}));
   const run=(list,vis)=>list.forEach(fl=>{const a=d[fl.k]*vis;fl.dots.forEach((dot,i)=>{if(a<.02){dot.setAttribute('opacity','0');return}let u=(time*.45+i/4)%1;if(fl.dir<0)u=1-u;const pt=fl.path.getPointAtLength(u*fl.len);dot.setAttribute('cx',pt.x.toFixed(1));dot.setAttribute('cy',pt.y.toFixed(1));dot.setAttribute('opacity',(a*Math.sin(Math.PI*u)).toFixed(3))})});
