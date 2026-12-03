@@ -236,13 +236,13 @@ const EX=[
    {word:'Push down',reps:1,parts:[{cue:'Get ready',sub:'Next: tip on your bottom teeth, push the back down.',dur:3,say:'Get ready to push down.',pose:()=>pose({})},
      {cue:'Push down',sub:'Tip touching your bottom front teeth. Push the back of your tongue down to the floor of your mouth.',dur:5,say:'Tip on your bottom teeth. Push the back down.',pose:()=>pose({t:T.down,ni:.4})}]}]},
  {id:'puff',name:'Cheek back-pressure puff',targets:'Soft palate and cheeks working together',setWord:'Set',
-  how:['Sit up straight and take a deep breath in through your nose.','Puff your cheeks full of air and push it hard against tightly closed lips (or blow into a narrow straw).','Hold 5 seconds while you keep breathing calmly through your nose. 5 reps.'],
+  how:['Sit up straight and take a deep breath in through your nose.','Puff your cheeks full of air and push it hard against tightly closed lips (or blow into a narrow straw). Keep your tongue tip resting behind your bottom front teeth, with the back of the tongue raised to meet the soft palate.','Hold 5 seconds while you keep breathing calmly through your nose. 5 reps.'],
   sets:()=>S.sets.puff,
-  tips:["If breathing through your nose with puffed cheeks is hard, start with 2 to 3 second holds and build up to 5.", "Air leaking out of your nose means the soft palate isn't sealing yet. Slow down and it gets easier with practice.", "For more challenge, blow into a narrow coffee stirrer straw or an uninflated balloon.", "This is a gentle version of didgeridoo playing, which a 2006 clinical trial found reduced snoring and daytime sleepiness."],
+  tips:["If breathing through your nose with puffed cheeks is hard, start with 2 to 3 second holds and build up to 5.", "The seal is the back of your tongue meeting the soft palate. It keeps the puffed air in your mouth while your nose stays open for breathing.", "For more challenge, blow into a narrow coffee stirrer straw or an uninflated balloon.", "This is a gentle version of didgeridoo playing, which a 2006 clinical trial found reduced snoring and daytime sleepiness."],
   steps:()=>[
    {word:'Puff',reps:5,parts:[
      {cue:'Breathe in',sub:'Deep breath in through your nose.',dur:3,say:'Breathe in through your nose.',pose:()=>pose({front:1,ni:1})},
-     {cue:'Puff and push',sub:'Cheeks full, push the air against closed lips. Keep breathing through your nose.',dur:5,say:'Puff and push. Keep breathing through your nose.',pose:(f,t)=>pose(Object.assign({front:1,ck:1,p:PAL.lift},breathe(t,2.5)))},
+     {cue:'Puff and push',sub:'Cheeks full, push the air against closed lips. Tongue tip behind your bottom teeth, back of the tongue up against the soft palate. Keep breathing through your nose.',dur:5,say:'Puff and push. Keep breathing through your nose.',pose:(f,t)=>pose(Object.assign({front:1,ck:1},breathe(t,2.5)))},
      {cue:'Release',sub:'Let the air go and relax.',dur:4,pose:()=>pose({front:1,mo:.6})}]}]},
  {id:'hum',name:'Resonant nasal humming',targets:'Nasal airway, best before bed',setWord:'Round',
   how:['Sit calmly and breathe in slowly through your nose.','Lips closed, hum a low, gentle mmm for 6 to 10 seconds until you feel a buzz in your nose and cheeks.','5 hums in a row, then rest quietly for 3 minutes. Optionally one more round.'],
