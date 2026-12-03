@@ -203,6 +203,7 @@ const T={
  low:[110,195,126,172,166,164,200,160,225,154,237,153,232,160,220,172,205,186],
  tipUp:[108,185,120,150,162,142,200,136,224,118,234,111,238,120,224,142,205,182],
  tipBack:[108,185,120,150,160,140,176,118,190,104,184,108,198,124,216,152,205,182],
+ slideBack:[100,182,100,112,124,105,150,100,180,99,196,102,204,116,214,150,205,182],
  press:[100,182,100,114,126,105,170,99,222,98,237,107,238,120,222,140,205,182],
  down:[112,204,124,178,166,164,200,154,222,138,236,142,234,150,222,165,205,182]};
 const PAL={rest:[132,106,122,114,118,130],lift:[134,99,118,95,107,99],flat:[138,104,126,105,114,108]};
@@ -225,11 +226,11 @@ const EX=[
      {cue:'Breathe in',sub:'Get ready for one long AH.',dur:3,say:'Breathe in.',pose:()=>pose({ni:1})},
      {cue:'AHHHH',sub:'Hold one long, forceful AH. Keep the back of your mouth lifted tight.',dur:()=>S.ah,say:'Long ah. Keep it lifted.',pose:()=>pose({t:T.low,jaw:7,p:PAL.lift,mo:1,vm:1})}]}]},
  {id:'tongue',name:'Tongue roof press and slide',targets:'Tongue muscles, to keep it up and forward',setWord:'Round',
-  how:['Tip behind your upper front teeth, then slide it backward along the roof of your mouth as far as it goes. 10 times.','Flatten your whole tongue up against the roof of your mouth, lips closed, and push up hard for 10 seconds.','Tip touching your bottom front teeth, push the back of your tongue down for 5 seconds.','3 rounds.','All day: rest your tongue gently suctioned to the roof of your mouth, lips closed.'],
+  how:['Press your whole tongue flat against the roof of your mouth with the tip behind your upper front teeth, then pull the whole tongue backward along the roof as far as it goes. 10 times.','Flatten your whole tongue up against the roof of your mouth, lips closed, and push up hard for 10 seconds.','Tip touching your bottom front teeth, push the back of your tongue down for 5 seconds.','3 rounds.','All day: rest your tongue gently suctioned to the roof of your mouth, lips closed.'],
   sets:()=>S.sets.tongue,
-  tips:["Go slowly on the slide and keep the tip in contact with the roof of your mouth the whole way.", "On the press, think suction: if you open your mouth slightly the tongue should stay stuck up (you may hear a click when it releases).", "Keep your teeth lightly apart and your jaw still so the tongue does the work, not the jaw.", "A spoon or clean finger on the tongue gives you something to push against if the movement feels weak."],
+  tips:["Go slowly on the slide and keep the whole tongue in contact with the roof of your mouth the whole way, not just the tip.", "On the press, think suction: if you open your mouth slightly the tongue should stay stuck up (you may hear a click when it releases).", "Keep your teeth lightly apart and your jaw still so the tongue does the work, not the jaw.", "A spoon or clean finger on the tongue gives you something to push against if the movement feels weak."],
   steps:()=>[
-   {word:'Slide',reps:10,parts:[{cue:'Slide back',sub:'Tip behind your upper front teeth, then slide it back along the roof of your mouth.',dur:3,tick:1,say:'Tongue slides. Tip behind your top teeth, slide it back.',pose:(f)=>pose({t:f<.2?T.tipUp:f<.75?mix(T.tipUp,T.tipBack,(f-.2)/.55):mix(T.tipBack,T.tipUp,(f-.75)/.25),ni:.4})}]},
+   {word:'Slide',reps:10,parts:[{cue:'Slide back',sub:'Whole tongue flat against the roof of your mouth, tip behind your upper front teeth. Keep it pressed up and pull the whole tongue back.',dur:3,tick:1,say:'Tongue slides. Whole tongue up, tip behind your top teeth, then pull it all back.',pose:(f)=>pose({t:f<.2?T.press:f<.75?mix(T.press,T.slideBack,(f-.2)/.55):mix(T.slideBack,T.press,(f-.75)/.25),p:PAL.flat,ni:.4})}]},
    {word:'Press',reps:1,parts:[{cue:'Get ready',sub:'Next: press your whole tongue up.',dur:3,say:'Get ready to press.',pose:()=>pose({})},
      {cue:'Press up',sub:'Whole tongue flat against the roof of your mouth, lips closed. Push up hard.',dur:10,say:'Press your whole tongue up. Push hard.',pose:()=>pose({t:T.press,p:PAL.flat,ni:.4})}]},
    {word:'Push down',reps:1,parts:[{cue:'Get ready',sub:'Next: tip on your bottom teeth, push the back down.',dur:3,say:'Get ready to push down.',pose:()=>pose({})},
