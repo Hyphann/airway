@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--APP-HEAD-END-->
+<title>Airway exercises</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm: a personal practice tool used at home and before bed
+   IDEA an anatomy cross-section from a sleep clinic handout, brought to life as a coach
+   PICTURE the side view of mouth and throat, tongue and soft palate moving in time with each cue
+   COLOUR white or night ink ground, breath blue for air and actions, coral for tongue and tissue
+   TYPE Lexend display + Inter text
+   LAYOUT home: preview scene left, today's session right; phone: title, scene, list. Player: scene large, cue and timer beside or below */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d151d);--ink:light-dark(#13202b,#e7edf2);--muted:light-dark(#566673,#9aabb8);
+--line:light-dark(#e1e8ee,#22303c);--panel:light-dark(#f2f6f9,#14202a);--air:light-dark(#1f6fd1,#5ea4f2);--air2:light-dark(#d9e8fb,#17314f);
+--coral:light-dark(#d94d61,#ec6c7e);--ok:light-dark(#1d8a5b,#4cc38a);
+--skin:light-dark(#f2cfb8,#b98b74);--skin2:light-dark(#e3b49a,#a07662);--cav:light-dark(#5a1d2b,#2c0c14);--tongue:light-dark(#e0596b,#d9566a);
+--pal:light-dark(#c9506a,#c45a72);--bone:light-dark(#f7efe4,#d9cfc2);--hair:light-dark(#3a2f2b,#1d1816);--airfill:light-dark(#cfe2fa,#1f3d63)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,44px);font-weight:600}
+h2{font-size:20px;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.wrap{padding-block:28px 18px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.sub{color:var(--muted);margin:6px 0 0;max-width:36em}
+.home{display:grid;gap:24px;padding-bottom:48px}
+@media(min-width:900px){.home{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.left{position:sticky;top:16px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.fig{position:relative;aspect-ratio:4/3;border-radius:14px;background:var(--bg);overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pv-cue{font:600 22px/1.2 Lexend,sans-serif;margin:14px 0 4px}
+.pv-sub{color:var(--muted);margin:0}
+.how{margin:14px 0 0;padding-left:20px}
+.how li{margin:4px 0}
+.list{display:grid;gap:8px;margin:14px 0}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);text-align:left}
+.row[aria-pressed=true]{border-color:var(--air);box-shadow:0 0 0 1px var(--air)}
+.row b{display:block;font-weight:600}
+.row small{color:var(--muted);font-size:13px}
+.num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--air2);color:var(--air);font:600 15px Lexend,sans-serif}
+.num.done{background:var(--ok);color:#fff}
+.go{border:0;border-radius:999px;background:var(--air);color:#fff;padding:0 16px;height:44px;font-weight:600;white-space:nowrap}
+.go.big{width:100%;height:56px;font-size:18px}
+.ghost{border:1px solid var(--line);background:var(--bg);border-radius:999px;height:44px;padding:0 16px;font-weight:500;white-space:nowrap}
+.streak{display:flex;gap:20px;align-items:end;flex-wrap:wrap;margin-top:18px}
+.streak b{font:600 32px/1 Lexend,sans-serif;display:block}
+.streak span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(7,14px);gap:4px}
+.grid i{width:14px;height:14px;border-radius:4px;background:var(--line)}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg)}
+.step output{min-width:4.2em;text-align:center;font-variant-numeric:tabular-nums}
+.tog{width:52px;height:30px;border-radius:999px;border:0;background:var(--line);position:relative}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.tog[aria-pressed=true]{background:var(--air)}
+.tog[aria-pressed=true]::after{left:25px}
+.hist{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+.hist li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--muted);margin:14px 0 0}
+/* player */
+.player{position:fixed;inset:0;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr);z-index:5;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.bar h2{flex:1;font-size:17px}
+.prog{height:4px;background:var(--line);position:relative}
+.prog i{position:absolute;inset:0 auto 0 0;background:var(--air);width:0}
+.stage{display:grid;grid-template-rows:auto auto;gap:14px;padding:12px max(16px,env(safe-area-inset-left,0px)) 16px;max-width:1240px;width:100%;margin:0 auto;overflow:auto}
+.stage .fig{aspect-ratio:4/3;width:100%;max-height:58svh;margin:0 auto}
+.stage{align-content:start}
+.side{display:grid;gap:12px;align-content:start}
+@media(min-width:820px){.stage{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center}.side{align-content:center}}
+.count{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--air2);color:var(--air);border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.cue{font:600 clamp(28px,5vw,42px)/1.1 Lexend,sans-serif;margin:0}
+.csub{color:var(--muted);margin:0;min-height:3em}
+.timer{display:flex;align-items:center;gap:18px}
+.ring{width:96px;height:96px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 30px Lexend,sans-serif;font-variant-numeric:tabular-nums}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.ctrl .go{min-width:110px}
+.sum{max-width:560px;margin:0 auto;padding:24px 16px}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.tog::after{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div>
+    <h1>Airway</h1>
+    <p class="sub">Guided tongue, palate and breathing exercises for snoring and sleep apnea, with timers, counts and a moving guide for each step.</p>
+  </div>
+</header>
+<main class="wrap home">
+  <section class="left card" aria-label="Exercise preview">
+    <div class="fig" id="pvFig"></div>
+    <div class="legend"><span><i style="background:var(--tongue)"></i>Tongue</span><span><i style="background:var(--pal)"></i>Soft palate</span><span><i style="background:var(--air)"></i>Air flow</span><span><i style="background:var(--bone)"></i>Hard palate</span></div>
+    <p class="pv-cue" id="pvCue">Get ready</p>
+    <p class="pv-sub" id="pvSub"></p>
+    <ol class="how" id="pvHow"></ol>
+  </section>
+  <section class="card">
+    <h2>Today's session</h2>
+    <div class="list" id="list"></div>
+    <button class="go big" id="startAll">Start full session</button>
+    <div class="streak">
+      <div><b id="streakN">0</b><span>day streak</span></div>
+      <div><div class="grid" id="days" aria-label="Last 5 weeks"></div><span>Last 5 weeks</span></div>
+    </div>
+    <details id="histBox"><summary>History</summary><ul class="hist" id="hist"></ul></details>
+    <details><summary>Settings</summary><div id="settings"></div>
+      <button class="ghost" id="reset" style="margin-top:12px">Restore defaults</button></details>
+    <p class="note">Based on the oropharyngeal exercises from the clinical studies in the reference video. History stays in this browser on this device. These exercises support, but don't replace, treatment your doctor prescribed.</p>
+  </section>
+</main>
+<div class="player" id="player" hidden>
+  <div>
+    <div class="bar"><h2 id="plName">Exercise</h2><button class="ghost" id="plStop">End</button></div>
+    <div class="prog"><i id="plProg"></i></div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="fig" id="plFig"></div>
+    <div class="side">
+      <div class="count" id="plCount"></div>
+      <p class="cue" id="plCue">Get ready</p>
+      <p class="csub" id="plSub"></p>
+      <div class="timer">
+        <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="8"/><circle id="plArc" cx="50" cy="50" r="44" fill="none" stroke="var(--air)" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="plSec">0</b></div>
+        <div class="ctrl">
+          <button class="ghost" id="plPrev" aria-label="Previous step">Back</button>
+          <button class="go" id="plPause">Pause</button>
+          <button class="ghost" id="plNext" aria-label="Next step">Skip</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="player" id="summary" hidden>
+  <div class="sum">
+    <h1 id="sumTitle">Nice work</h1>
+    <p class="sub" id="sumSub"></p>
+    <ul style="list-style:none;padding:0" id="sumList"></ul>
+    <button class="go big" id="sumDone">Done</button>
+  </div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- poses ---------- */
+const T={
+ rest:[108,185,120,150,162,140,198,134,224,138,236,143,232,150,220,162,205,182],
+ low:[110,195,126,172,166,164,200,160,225,154,237,153,232,160,220,172,205,186],
+ tipUp:[108,185,120,150,162,142,200,136,224,118,234,111,238,120,224,142,205,182],
+ tipBack:[108,185,120,150,160,140,176,118,190,104,184,108,198,124,216,152,205,182],
+ press:[106,176,114,116,160,106,195,103,225,104,234,110,236,120,222,140,205,182],
+ down:[112,204,124,178,166,164,200,154,222,138,236,142,234,150,222,165,205,182]};
+const PAL={rest:[132,106,122,114,118,130],lift:[134,99,118,95,107,99]};
+const mix=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f);
+const base={t:T.rest,p:PAL.rest,jaw:0,ck:0,ni:0,no:0,mo:0,vn:0,vm:0,front:0};
+const pose=o=>Object.assign({},base,o);
+const breathe=(t,per)=>{const s=Math.sin(t*2*Math.PI/per);return{ni:Math.max(0,s),no:Math.max(0,-s)}};
+
+/* ---------- exercises ---------- */
+const DEF={rest:15,ah:8,hum:8,humRest:180,humRounds:1,sets:{vowel:3,tongue:1,puff:1},voice:true,beep:true};
+let S=Object.assign({},DEF,store.get('airway.settings',{}));S.sets=Object.assign({},DEF.sets,S.sets||{});
+const EX=[
+ {id:'vowel',name:'Soft palate vowel lift',targets:'Soft palate and uvula',setWord:'Set',
+  how:['Open wide and say AH in 10 short, strong bursts. Lift the back of the roof of your mouth, like the start of a yawn.','Take a breath, then hold one long, forceful AH while keeping the back lifted.','3 sets.'],
+  sets:()=>S.sets.vowel,
+  steps:()=>[
+   {word:'Burst',reps:10,parts:[{cue:'AH!',sub:'Short, strong burst. Lift the back of your mouth like a yawn.',dur:1.5,tick:1,say:'Short bursts. Ah.',pose:(f)=>pose({t:T.low,jaw:7,p:f<.45?PAL.lift:mix(PAL.lift,PAL.rest,.7),mo:f<.45?1:0,vm:f<.45?1:0})}]},
+   {word:'Long AH',reps:1,parts:[
+     {cue:'Breathe in',sub:'Get ready for one long AH.',dur:3,say:'Breathe in.',pose:()=>pose({ni:1})},
+     {cue:'AHHHH',sub:'Hold one long, forceful AH. Keep the back of your mouth lifted tight.',dur:()=>S.ah,say:'Long ah. Keep it lifted.',pose:()=>pose({t:T.low,jaw:7,p:PAL.lift,mo:1,vm:1})}]}]},
+ {id:'tongue',name:'Tongue roof press and slide',targets:'Tongue muscles, to keep it up and forward',setWord:'Round',
+  how:['Tip behind your upper front teeth, then slide it backward along the roof of your mouth as far as it goes. 10 times.','Flatten your whole tongue up against the roof of your mouth, lips closed, and push up hard for 10 seconds.','Tip touching your bottom front teeth, push the back of your tongue down for 5 seconds.','All day: rest your tongue gently suctioned to the roof of your mouth, lips closed.'],
+  sets:()=>S.sets.tongue,
+  steps:()=>[
+   {word:'Slide',reps:10,parts:[{cue:'Slide back',sub:'Tip behind your upper front teeth, then slide it back along the roof of your mouth.',dur:3,tick:1,say:'Tongue slides. Tip behind your top teeth, slide it back.',pose:(f)=>pose({t:f<.2?T.tipUp:f<.75?mix(T.tipUp,T.tipBack,(f-.2)/.55):mix(T.tipBack,T.tipUp,(f-.75)/.25),ni:.4})}]},
+   {word:'Press',reps:1,parts:[{cue:'Get ready',sub:'Next: press your whole tongue up.',dur:3,say:'Get ready to press.',pose:()=>pose({})},
+     {cue:'Press up',sub:'Whole tongue flat against the roof of your mouth, lips closed. Push up hard.',dur:10,say:'Press your whole tongue up. Push hard.',pose:()=>pose({t:T.press,ni:.4})}]},
+   {word:'Push down',reps:1,parts:[{cue:'Get ready',sub:'Next: tip on your bottom teeth, push the back down.',dur:3,say:'Get ready to push down.',pose:()=>pose({})},
+     {cue:'Push down',sub:'Tip touching your bottom front teeth. Push the back of your tongue down to the floor of your mouth.',dur:5,say:'Tip on your bottom teeth. Push the back down.',pose:()=>pose({t:T.down,ni:.4})}]}]},
+ {id:'puff',name:'Cheek back-pressure puff',targets:'Soft palate and cheeks working together',setWord:'Set',
+  how:['Sit up straight and take a deep breath in through your nose.','Puff your cheeks full of air and push it hard against tightly closed lips (or blow into a narrow straw).','Hold 5 seconds while you keep breathing calmly through your nose. 5 reps.'],
+  sets:()=>S.sets.puff,
+  steps:()=>[
+   {word:'Puff',reps:5,parts:[
+     {cue:'Breathe in',sub:'Deep breath in through your nose.',dur:3,say:'Breathe in through your nose.',pose:()=>pose({front:1,ni:1})},
+     {cue:'Puff and push',sub:'Cheeks full, push the air against closed lips. Keep breathing through your nose.',dur:5,say:'Puff and push. Keep breathing through your nose.',pose:(f,t)=>pose(Object.assign({front:1,ck:1,p:PAL.lift},breathe(t,2.5)))},
+     {cue:'Release',sub:'Let the air go and relax.',dur:4,pose:()=>pose({front:1,mo:.6})}]}]},
+ {id:'hum',name:'Resonant nasal humming',targets:'Nasal airway, best before bed',setWord:'Round',
+  how:['Sit calmly and breathe in slowly through your nose.','Lips closed, hum a low, gentle mmm for 6 to 10 seconds until you feel a buzz in your nose and cheeks.','5 hums in a row, then rest quietly for 3 minutes. Optionally one more round.'],
+  sets:()=>S.humRounds,
+  steps:(last)=>{const s=[{word:'Hum',reps:5,parts:[
+     {cue:'Breathe in',sub:'Slow breath in through your nose.',dur:4,say:'Breathe in slowly.',pose:()=>pose({ni:1})},
+     {cue:'Mmmmm',sub:'Low, gentle hum. Feel the buzz in your nose and cheeks.',dur:()=>S.hum,say:'Hum.',pose:()=>pose({no:1,vn:1})}]}];
+   if(!last)s.push({word:'Rest',reps:1,count:0,parts:[{cue:'Rest quietly',sub:'Breathe normally through your nose while your sinuses recharge.',dur:()=>S.humRest,say:'Rest quietly.',pose:(f,t)=>pose(breathe(t,5))}]});
+   return s}}];
+const byId=Object.fromEntries(EX.map(e=>[e.id,e]));
+const val=v=>typeof v==='function'?v():v;
+
+function build(ids){
+ const out=[];
+ ids.forEach(id=>{const e=byId[id],n=e.sets();
+  for(let s=0;s<n;s++){const steps=e.steps(s===n-1);
+   steps.forEach((st,si)=>{for(let r=0;r<st.reps;r++)st.parts.forEach((p,pi)=>out.push({e,s,n,st,si,r,p,dur:val(p.dur),endRep:pi===st.parts.length-1&&st.count!==0,firstOfStep:r===0&&pi===0}))});
+   const restAfter=e.id!=='hum'&&s<n-1;
+   if(restAfter)out.push({e,s,n,rest:1,st:{word:'Rest',reps:1},r:0,dur:S.rest,p:{cue:'Rest',sub:'Relax your mouth and breathe normally.',say:'Rest.',pose:()=>pose({front:e.id==='puff'?1:0})}});
+  }});
+ return out}
+const totalReps=e=>{let n=0;const k=e.sets();for(let s=0;s<k;s++)e.steps(s===k-1).forEach(st=>{if(st.count!==0)n+=st.reps});return n};
+const estimate=ids=>Math.round(build(ids).reduce((a,p)=>a+p.dur,0)/60);
+
+/* ---------- scene ---------- */
+const SVG=`<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<g class="sv">
+ <path fill="var(--cav)" d="M100 104L248 104L262 126L274 128L266 152L250 200L120 226L100 226Z"/>
+ <g class="jaw">
+  <path fill="var(--skin)" d="M112 240L112 214C160 212 215 190 238 150L242 130C258 130 272 128 280 131C284 137 282 143 274 147C267 150 266 152 268 158C272 172 266 186 256 194C238 206 205 210 178 216C160 222 150 232 146 240Z"/>
+  <path fill="var(--coral)" opacity=".55" d="M250 130C262 130 272 128 280 131C284 137 282 143 274 147C266 148 256 144 250 138Z"/>
+  <rect x="238" y="130" width="10" height="17" rx="3" fill="var(--bone)"/>
+  <path class="tg" fill="var(--tongue)" stroke="color-mix(in srgb,var(--tongue) 70%,#000)" stroke-width="1.2"/>
+ </g>
+ <path fill="var(--skin)" d="M0 0H235C250 20 258 45 262 70C266 80 290 92 298 104C292 112 282 114 274 114C278 118 280 122 279 126C270 128 258 127 250 126L248 104L150 104C128 104 108 106 96 116L92 240L0 240Z"/>
+ <path d="M222 60q10 6 20 0" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+ <path d="M214 46q14-6 30 2" stroke="var(--hair)" stroke-width="4" stroke-linecap="round" fill="none"/>
+ <path fill="var(--coral)" opacity=".55" d="M274 114C278 118 280 122 279 126C270 128 258 127 250 126L252 116C260 117 268 116 274 114Z"/>
+ <path fill="var(--airfill)" d="M92 96C100 92 108 90 116 90L116 240L92 240Z"/>
+ <path fill="var(--airfill)" d="M283 106C255 94 205 86 150 88C126 89 106 94 96 104L100 114C114 104 135 100 160 100L236 100C255 101 270 105 283 110Z"/>
+ <path d="M150 104C185 100 220 100 240 104" stroke="var(--bone)" stroke-width="7" stroke-linecap="round" fill="none"/>
+ <path class="pl" stroke="var(--pal)" stroke-width="9" stroke-linecap="round" fill="none"/>
+ <rect x="238" y="106" width="10" height="19" rx="3" fill="var(--bone)"/>
+ <path d="M92 240L92 96" stroke="color-mix(in srgb,var(--skin2) 80%,#000)" stroke-width="2" opacity=".5"/>
+ <path class="fp fNose" d="M302 107C270 98 220 92 160 94C125 95 106 100 102 118L102 236" fill="none"/>
+ <path class="fp fMouth" d="M104 236L104 140C112 130 150 132 200 136C240 138 270 142 306 146" fill="none"/>
+ <g class="vb vbN" transform="translate(292 96)"></g>
+ <g class="vb vbM" transform="translate(288 146)"></g>
+</g>
+<g class="fv">
+ <path fill="var(--hair)" d="M74 120C70 40 250 40 246 120C236 76 204 58 160 58C116 58 84 76 74 120Z"/>
+ <ellipse cx="78" cy="132" rx="11" ry="20" fill="var(--skin2)"/><ellipse cx="242" cy="132" rx="11" ry="20" fill="var(--skin2)"/>
+ <ellipse cx="160" cy="130" rx="82" ry="100" fill="var(--skin)"/>
+ <path fill="var(--hair)" d="M80 104C88 70 120 54 160 56C200 54 232 70 240 104C226 82 196 74 160 76C124 74 94 82 80 104Z"/>
+ <ellipse class="ck ckL" cx="114" cy="164" rx="27" ry="22" fill="var(--skin2)"/>
+ <ellipse class="ck ckR" cx="206" cy="164" rx="27" ry="22" fill="var(--skin2)"/>
+ <path d="M106 106q16-8 32 0M182 106q16-8 32 0" stroke="var(--hair)" stroke-width="4" stroke-linecap="round" fill="none"/>
+ <path d="M112 124q12 7 24 0M184 124q12 7 24 0" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+ <path d="M160 120C157 136 150 150 150 158C154 164 166 164 170 158C170 150 163 136 160 120Z" fill="var(--skin2)"/>
+ <ellipse cx="154" cy="159" rx="3" ry="2" fill="var(--cav)"/><ellipse cx="166" cy="159" rx="3" ry="2" fill="var(--cav)"/>
+ <g class="lips"><path d="M138 190C150 183 170 183 182 190C170 198 150 198 138 190Z" fill="var(--coral)" opacity=".75"/><path d="M138 190H182" stroke="var(--cav)" stroke-width="2" stroke-linecap="round"/></g>
+ <path class="fp fNL" d="M150 204L153 162" fill="none"/><path class="fp fNR" d="M170 204L167 162" fill="none"/><path class="fp fML" d="M160 192L160 236" fill="none"/>
+</g>
+<g class="dots"></g>
+</svg>`;
+function Scene(el){
+ el.innerHTML=SVG;
+ const q=s=>el.querySelector(s);
+ const g={tg:q('.tg'),pl:q('.pl'),jaw:q('.jaw'),sv:q('.sv'),fv:q('.fv'),ckL:q('.ckL'),ckR:q('.ckR'),lips:q('.lips'),vbN:q('.vbN'),vbM:q('.vbM'),dots:q('.dots')};
+ const arcs='<path d="M0 -9A9 9 0 0 1 0 9" fill="none" stroke="var(--air)" stroke-width="2.4" stroke-linecap="round"/>';
+ [g.vbN,g.vbM].forEach(v=>v.innerHTML=[0,1,2].map(()=>`<g>${arcs}</g>`).join(''));
+ const flows=[['ni','.fNose',1],['no','.fNose',-1],['mo','.fMouth',1]],fflows=[['ni','.fNL',1],['ni','.fNR',1],['no','.fNL',-1],['no','.fNR',-1],['mo','.fML',1]];
+ const mk=(list)=>list.map(([k,sel,dir])=>{const path=q(sel),len=path.getTotalLength();const dots=[0,1,2,3].map(()=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r','3');c.setAttribute('fill','var(--air)');g.dots.appendChild(c);return c});return{k,path,len,dir,dots}});
+ const F=mk(flows),FF=mk(fflows);
+ let d=JSON.parse(JSON.stringify(base));
+ function tpath(a){return`M112 214C${a[0]} ${a[1]} ${a[2]} ${a[3]} ${a[4]} ${a[5]}C${a[6]} ${a[7]} ${a[8]} ${a[9]} ${a[10]} ${a[11]}C${a[12]} ${a[13]} ${a[14]} ${a[15]} ${a[16]} ${a[17]}Z`}
+ return function render(target,dt,time){
+  const k=1-Math.exp(-dt*9);
+  d.t=mix(d.t,target.t,k);d.p=mix(d.p,target.p,k);
+  ['jaw','ck','ni','no','mo','vn','vm','front'].forEach(n=>d[n]+=(target[n]-d[n])*k);
+  g.tg.setAttribute('d',tpath(d.t));
+  g.pl.setAttribute('d',`M150 104C${d.p[0]} ${d.p[1]} ${d.p[2]} ${d.p[3]} ${d.p[4]} ${d.p[5]}`);
+  g.jaw.setAttribute('transform',`rotate(${d.jaw.toFixed(2)} 125 112)`);
+  g.sv.setAttribute('opacity',(1-d.front).toFixed(3));g.fv.setAttribute('opacity',d.front.toFixed(3));
+  const c=d.ck;
+  g.ckL.setAttribute('transform',`translate(${114-9*c} 164) scale(${1+.38*c}) translate(-114 -164)`);
+  g.ckR.setAttribute('transform',`translate(${206+9*c} 164) scale(${1+.38*c}) translate(-206 -164)`);
+  g.lips.setAttribute('transform',`translate(160 190) scale(${1-.22*c} ${1+.25*c}) translate(-160 -190)`);
+  [[g.vbN,d.vn],[g.vbM,d.vm]].forEach(([v,a])=>[...v.children].forEach((ch,i)=>{const ph=(time*1.4+i/3)%1;ch.setAttribute('transform',`scale(${.7+ph*1.8})`);ch.setAttribute('opacity',(a*(1-ph)).toFixed(3))}));
+  const run=(list,vis)=>list.forEach(fl=>{const a=d[fl.k]*vis;fl.dots.forEach((dot,i)=>{if(a<.02){dot.setAttribute('opacity','0');return}let u=(time*.45+i/4)%1;if(fl.dir<0)u=1-u;const pt=fl.path.getPointAtLength(u*fl.len);dot.setAttribute('cx',pt.x.toFixed(1));dot.setAttribute('cy',pt.y.toFixed(1));dot.setAttribute('opacity',(a*Math.sin(Math.PI*u)).toFixed(3))})});
+  run(F,1-d.front);run(FF,d.front);
+ }}
+
+/* ---------- audio ---------- */
+let ac=null;
+function beep(f=880,len=.09,vol=.12){if(!S.beep)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(vol,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+len);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+len)}catch(e){}}
+function say(t){if(!S.voice||!t||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- history ---------- */
+let H=store.get('airway.history',[]);
+const dayKey=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function doneToday(id){const k=dayKey(Date.now());return H.some(h=>dayKey(h.ts)===k&&h.ex[id]&&h.ex[id].reps>=h.ex[id].repsTotal)}
+function dayScore(k){const ids=new Set();H.forEach(h=>{if(dayKey(h.ts)===k)Object.keys(h.ex).forEach(id=>{if(h.ex[id].reps>=h.ex[id].repsTotal)ids.add(id)})});const any=H.some(h=>dayKey(h.ts)===k);return any?Math.max(.25,ids.size/EX.length):0}
+
+/* ---------- home ---------- */
+let sel='vowel';
+function renderHome(){
+ $('#list').innerHTML=EX.map((e,i)=>`<div class="row" role="button" tabindex="0" data-id="${e.id}" aria-pressed="${e.id===sel}"><span class="num ${doneToday(e.id)?'done':''}">${doneToday(e.id)?'✓':i+1}</span><span><b>${esc(e.name)}</b><small>${esc(e.targets)} · about ${Math.max(1,estimate([e.id]))} min</small></span><button class="go" data-start="${e.id}" aria-label="Start ${esc(e.name)}">Start</button></div>`).join('');
+ $('#startAll').textContent=`Start full session · about ${estimate(EX.map(e=>e.id))} min`;
+ const e=byId[sel];$('#pvHow').innerHTML=e.how.map(h=>`<li>${esc(h)}</li>`).join('');
+ // streak and grid
+ let n=0;const now=new Date();for(let i=0;i<400;i++){const d=new Date(now);d.setDate(now.getDate()-i);if(dayScore(dayKey(d))>0)n++;else if(i>0)break}
+ $('#streakN').textContent=n;
+ const cells=[];for(let i=34;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const s=dayScore(dayKey(d));cells.push(`<i title="${d.toDateString()}" style="${s?`background:color-mix(in srgb,var(--ok) ${Math.round(30+s*70)}%,var(--line))`:''}"></i>`)}
+ $('#days').innerHTML=cells.join('');
+ $('#hist').innerHTML=H.length?H.slice(-30).reverse().map(h=>`<li><span>${esc(new Date(h.ts).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</span><span>${Object.entries(h.ex).map(([id,x])=>esc(`${byId[id]?byId[id].name.split(' ')[0]:id} ${x.sets}/${x.setsTotal} sets, ${x.reps}/${x.repsTotal} reps`)).join(' · ')}</span></li>`).join(''):'<li>No sessions yet. Your completed sets and reps will show here.</li>';
+ renderSettings();
+}
+const SET=[['rest','Rest between sets',5,60,5,'s'],['ah','Long AH hold',5,10,1,'s'],['hum','Hum length',6,10,1,'s'],['humRest','Rest after humming',60,180,30,'s'],['humRounds','Humming rounds',1,2,1,''],['sets.vowel','Vowel lift sets',1,5,1,''],['sets.tongue','Tongue rounds',1,5,1,''],['sets.puff','Cheek puff sets',1,5,1,'']];
+const gs=k=>k.includes('.')?S.sets[k.split('.')[1]]:S[k];
+const ss=(k,v)=>{if(k.includes('.'))S.sets[k.split('.')[1]]=v;else S[k]=v;store.set('airway.settings',S)};
+function renderSettings(){
+ $('#settings').innerHTML=SET.map(([k,l,mn,mx,st,u])=>`<div class="set"><span>${l}</span><span class="step"><button data-k="${k}" data-d="-${st}" aria-label="Less">−</button><output>${gs(k)}${u}</output><button data-k="${k}" data-d="${st}" aria-label="More">+</button></span></div>`).join('')+
+ [['voice','Spoken cues'],['beep','Beeps']].map(([k,l])=>`<div class="set"><span>${l}</span><button class="tog" data-t="${k}" aria-pressed="${S[k]}" aria-label="${l}"></button></div>`).join('');
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button,[role=button]');if(!b)return;
+ if(b.dataset.start){ev.stopPropagation();start([b.dataset.start]);return}
+ if(b.dataset.id){sel=b.dataset.id;pv.reset();renderHome();return}
+ if(b.dataset.k){const row=SET.find(r=>r[0]===b.dataset.k);ss(b.dataset.k,Math.min(row[3],Math.max(row[2],gs(b.dataset.k)+(+b.dataset.d))));renderHome();return}
+ if(b.dataset.t){S[b.dataset.t]=!S[b.dataset.t];store.set('airway.settings',S);renderSettings();return}
+});
+document.addEventListener('keydown',ev=>{const r=ev.target.closest&&ev.target.closest('[role=button]');if(r&&(ev.key==='Enter'||ev.key===' ')&&ev.target===r){ev.preventDefault();r.click()}});
+$('#reset').onclick=()=>{S=JSON.parse(JSON.stringify(DEF));store.set('airway.settings',S);renderHome()};
+
+/* ---------- preview loop ---------- */
+const pvRender=Scene($('#pvFig'));
+const pv={ph:[],i:0,t:0,reset(){this.ph=build([sel]).filter(p=>!p.rest&&p.s===0&&p.dur<30).map(p=>Object.assign({},p,{dur:Math.min(p.dur,6)}));this.i=0;this.t=0;this.show()},
+ show(){const p=this.ph[this.i];$('#pvCue').textContent=p.p.cue;$('#pvSub').textContent=p.p.sub}};
+/* ---------- session player ---------- */
+const plRender=Scene($('#plFig'));
+let P=null,wake=null;
+function start(ids){
+ const ph=build(ids);if(!ph.length)return;
+ P={ids,ph,i:0,t:0,run:true,ts:Date.now(),log:{}};
+ ids.forEach(id=>{const e=byId[id];P.log[id]={sets:0,setsTotal:e.sets(),reps:0,repsTotal:totalReps(e)}});
+ $('#player').hidden=false;document.body.style.overflow='hidden';
+ beep(660,.01,.001);
+ try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{})}catch(e){}
+ enter();
+}
+function enter(){
+ const p=P.ph[P.i];P.t=0;P.lastTick=-1;
+ $('#plName').textContent=p.e.name;
+ $('#plCue').textContent=p.p.cue;$('#plSub').textContent=p.p.sub;
+ const chips=[`${p.e.setWord} ${p.s+1} of ${p.n}`];if(!p.rest&&p.st.reps>1)chips.push(`${p.st.word} ${p.r+1} of ${p.st.reps}`);else if(!p.rest)chips.push(p.st.word);
+ $('#plCount').innerHTML=chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('');
+ if(p.firstOfStep||p.rest||(p.p.say&&!p.p.tick))say(p.p.say);
+ if(p.p.tick&&!p.firstOfStep)beep(p.r%2?880:990);
+ setPause();
+}
+function finishPhase(counted){
+ const p=P.ph[P.i],L=P.log[p.e.id];
+ if(counted&&p.endRep)L.reps++;
+ if(counted&&!p.rest){const nx=P.ph.slice(P.i+1).find(x=>!x.rest);if(!nx||nx.e!==p.e||nx.s!==p.s)L.sets++}
+ if(P.i>=P.ph.length-1){end();return}
+ P.i++;enter();
+}
+function end(){
+ if(!P)return;const L=P.log;const complete=Object.values(L).every(x=>x.reps>=x.repsTotal);
+ if(Object.values(L).some(x=>x.reps>0)){Object.keys(L).forEach(k=>{if(!L[k].reps)delete L[k]});H.push({ts:P.ts,dur:Math.round((Date.now()-P.ts)/1000),ex:L});store.set('airway.history',H)}
+ try{wake&&wake.release()}catch(e){}wake=null;
+ try{speechSynthesis.cancel()}catch(e){}
+ $('#player').hidden=true;
+ $('#sumTitle').textContent=complete?'Session complete':'Session ended';
+ $('#sumSub').textContent=complete?'Nice work. Every set counts toward a firmer, quieter airway.':'Saved what you finished.';
+ if(complete)say('Session complete. Nice work.');
+ $('#sumList').innerHTML=P.ids.map(id=>{const x=P.log[id]||{sets:0,setsTotal:byId[id].sets(),reps:0,repsTotal:totalReps(byId[id])};return`<li><span>${esc(byId[id].name)}</span><span style="white-space:nowrap">${x.sets}/${x.setsTotal} sets · ${x.reps}/${x.repsTotal} reps</span></li>`}).join('');
+ $('#summary').hidden=false;P=null;
+}
+P=null;
+const pauseBtn=$('#plPause');
+const setPause=()=>{if(P)pauseBtn.textContent=P.run?'Pause':'Resume'};
+$('#plPause').onclick=()=>{if(!P)return;P.run=!P.run;if(!P.run)try{speechSynthesis.cancel()}catch(e){}setPause()};
+$('#plNext').onclick=()=>{if(P)finishPhase(false)};
+$('#plPrev').onclick=()=>{if(!P)return;if(P.t<1.5&&P.i>0)P.i--;enter()};
+$('#plStop').onclick=()=>end();
+$('#sumDone').onclick=()=>{$('#summary').hidden=true;document.body.style.overflow='';renderHome()};
+$('#startAll').onclick=()=>start(EX.map(e=>e.id));
+document.addEventListener('keydown',ev=>{if(!P)return;if(ev.key===' '){ev.preventDefault();$('#plPause').click()}if(ev.key==='ArrowRight')finishPhase(false);if(ev.key==='ArrowLeft')$('#plPrev').click();if(ev.key==='Escape')end()});
+document.addEventListener('visibilitychange',()=>{if(P&&!document.hidden&&P.run&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{})});
+
+/* ---------- main loop ---------- */
+let last=performance.now(),clock=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(now){
+ const dt=Math.min(.1,(now-last)/1000);last=now;clock+=dt;
+ if(P){
+  const p=P.ph[P.i];
+  if(P.run){P.t+=dt;const left=p.dur-P.t;const sec=Math.ceil(left);if(p.dur>=5&&sec<=3&&sec>0&&sec!==P.lastTick){P.lastTick=sec;beep(520,.06,.08)}if(P.t>=p.dur)finishPhase(true)}
+  if(P){const q=P.ph[P.i],f=Math.min(1,P.t/q.dur);
+   plRender(q.p.pose(f,P.t),reduce?1:dt,reduce?0:clock);
+   $('#plSec').textContent=Math.max(0,Math.ceil(q.dur-P.t));
+   $('#plArc').setAttribute('stroke-dashoffset',(276.5*f).toFixed(1));
+   const done=P.ph.slice(0,P.i).reduce((a,x)=>a+x.dur,0)+P.t,tot=P.ph.reduce((a,x)=>a+x.dur,0);
+   $('#plProg').style.width=(100*done/tot).toFixed(2)+'%';}
+ }else if(pv.ph.length){
+  pv.t+=dt;let p=pv.ph[pv.i];if(pv.t>=p.dur){pv.t=0;pv.i=(pv.i+1)%pv.ph.length;pv.show();p=pv.ph[pv.i]}
+  pvRender(p.p.pose(pv.t/p.dur,pv.t),reduce?1:dt,reduce?0:clock);
+ }
+ requestAnimationFrame(frame);
+}
+pv.reset();renderHome();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
