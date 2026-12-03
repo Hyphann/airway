@@ -170,9 +170,9 @@ const T={
  low:[110,195,126,172,166,164,200,160,225,154,237,153,232,160,220,172,205,186],
  tipUp:[108,185,120,150,162,142,200,136,224,118,234,111,238,120,224,142,205,182],
  tipBack:[108,185,120,150,160,140,176,118,190,104,184,108,198,124,216,152,205,182],
- press:[104,170,106,112,140,104,180,98,222,98,237,107,238,120,222,140,205,182],
+ press:[100,182,100,114,126,105,170,99,222,98,237,107,238,120,222,140,205,182],
  down:[112,204,124,178,166,164,200,154,222,138,236,142,234,150,222,165,205,182]};
-const PAL={rest:[132,106,122,114,118,130],lift:[134,99,118,95,107,99]};
+const PAL={rest:[132,106,122,114,118,130],lift:[134,99,118,95,107,99],flat:[138,104,126,105,114,108]};
 const mix=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f);
 const base={t:T.rest,p:PAL.rest,jaw:0,ck:0,ni:0,no:0,mo:0,vn:0,vm:0,front:0};
 const pose=o=>Object.assign({},base,o);
@@ -196,7 +196,7 @@ const EX=[
   steps:()=>[
    {word:'Slide',reps:10,parts:[{cue:'Slide back',sub:'Tip behind your upper front teeth, then slide it back along the roof of your mouth.',dur:3,tick:1,say:'Tongue slides. Tip behind your top teeth, slide it back.',pose:(f)=>pose({t:f<.2?T.tipUp:f<.75?mix(T.tipUp,T.tipBack,(f-.2)/.55):mix(T.tipBack,T.tipUp,(f-.75)/.25),ni:.4})}]},
    {word:'Press',reps:1,parts:[{cue:'Get ready',sub:'Next: press your whole tongue up.',dur:3,say:'Get ready to press.',pose:()=>pose({})},
-     {cue:'Press up',sub:'Whole tongue flat against the roof of your mouth, lips closed. Push up hard.',dur:10,say:'Press your whole tongue up. Push hard.',pose:()=>pose({t:T.press,ni:.4})}]},
+     {cue:'Press up',sub:'Whole tongue flat against the roof of your mouth, lips closed. Push up hard.',dur:10,say:'Press your whole tongue up. Push hard.',pose:()=>pose({t:T.press,p:PAL.flat,ni:.4})}]},
    {word:'Push down',reps:1,parts:[{cue:'Get ready',sub:'Next: tip on your bottom teeth, push the back down.',dur:3,say:'Get ready to push down.',pose:()=>pose({})},
      {cue:'Push down',sub:'Tip touching your bottom front teeth. Push the back of your tongue down to the floor of your mouth.',dur:5,say:'Tip on your bottom teeth. Push the back down.',pose:()=>pose({t:T.down,ni:.4})}]}]},
  {id:'puff',name:'Cheek back-pressure puff',targets:'Soft palate and cheeks working together',setWord:'Set',
