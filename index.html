@@ -53,6 +53,10 @@ header.wrap{padding-top:calc(28px + env(safe-area-inset-top,0px));padding-bottom
 .pv-sub{color:var(--muted);margin:0}
 .how{margin:14px 0 0;padding-left:20px}
 .how li{margin:4px 0}
+.tiph{font-size:16px;margin:16px 0 0}
+.tips{margin:6px 0 0;padding-left:20px;color:var(--muted)}
+.tips li{margin:4px 0}
+.ptip{margin:0;font-size:14px;color:var(--muted);border-left:3px solid var(--air);padding-left:10px}
 .list{display:grid;gap:8px;margin:14px 0}
 .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);text-align:left}
 .row[aria-pressed=true]{border-color:var(--air);box-shadow:0 0 0 1px var(--air)}
@@ -139,6 +143,8 @@ header.wrap{padding-bottom:12px}
     <p class="pv-cue" id="pvCue">Get ready</p>
     <p class="pv-sub" id="pvSub"></p>
     <ol class="how" id="pvHow"></ol>
+    <h3 class="tiph">Tips</h3>
+    <ul class="tips" id="pvTips"></ul>
   </section>
   <section class="card">
     <h2>Today's session</h2>
@@ -151,7 +157,7 @@ header.wrap{padding-bottom:12px}
     <details id="histBox"><summary>History</summary><ul class="hist" id="hist"></ul></details>
     <details><summary>Settings</summary><div id="settings"></div>
       <button class="ghost" id="reset" style="margin-top:12px">Restore defaults</button></details>
-    <p class="note">Based on the oropharyngeal exercises from the clinical studies in the reference video. History stays in this browser on this device. These exercises support, but don't replace, treatment your doctor prescribed.</p>
+    <p class="note">Based on the oropharyngeal exercises from the clinical studies in the reference video. Practice daily: in the 2009 study, people did these exercises every day for 3 months before snoring and apnea improved. Stop any exercise that causes pain. History stays in this browser on this device. These exercises support, but don't replace, treatment your doctor prescribed.</p>
   </section>
 </main>
 <div class="player" id="player" hidden>
@@ -165,6 +171,7 @@ header.wrap{padding-bottom:12px}
       <div class="count" id="plCount"></div>
       <p class="cue" id="plCue">Get ready</p>
       <p class="csub" id="plSub"></p>
+      <p class="ptip" id="plTip"></p>
       <div class="timer">
         <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="8"/><circle id="plArc" cx="50" cy="50" r="44" fill="none" stroke="var(--air)" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="plSec">0</b></div>
         <div class="ctrl">
@@ -211,6 +218,7 @@ const EX=[
  {id:'vowel',name:'Soft palate vowel lift',targets:'Soft palate and uvula',setWord:'Set',
   how:['Open wide and say AH in 10 short, strong bursts. Lift the back of the roof of your mouth, like the start of a yawn.','Take a breath, then hold one long, forceful AH while keeping the back lifted.','3 sets.'],
   sets:()=>S.sets.vowel,
+  tips:["Use a mirror at first: the uvula (the small dangle at the back) should visibly rise on every AH.", "Make each burst short and sharp, and focus on the lift at the back rather than on loudness.", "Keep your tongue low and relaxed behind your bottom teeth so it doesn't block the view or the lift.", "If your throat gets tired or scratchy, take a sip of water and lower the volume, not the lift."],
   steps:()=>[
    {word:'Burst',reps:10,parts:[{cue:'AH!',sub:'Short, strong burst. Lift the back of your mouth like a yawn.',dur:1.5,tick:1,say:'Short bursts. Ah.',pose:(f)=>pose({t:T.low,jaw:7,p:f<.45?PAL.lift:mix(PAL.lift,PAL.rest,.7),mo:f<.45?1:0,vm:f<.45?1:0})}]},
    {word:'Long AH',reps:1,parts:[
@@ -219,6 +227,7 @@ const EX=[
  {id:'tongue',name:'Tongue roof press and slide',targets:'Tongue muscles, to keep it up and forward',setWord:'Round',
   how:['Tip behind your upper front teeth, then slide it backward along the roof of your mouth as far as it goes. 10 times.','Flatten your whole tongue up against the roof of your mouth, lips closed, and push up hard for 10 seconds.','Tip touching your bottom front teeth, push the back of your tongue down for 5 seconds.','All day: rest your tongue gently suctioned to the roof of your mouth, lips closed.'],
   sets:()=>S.sets.tongue,
+  tips:["Go slowly on the slide and keep the tip in contact with the roof of your mouth the whole way.", "On the press, think suction: if you open your mouth slightly the tongue should stay stuck up (you may hear a click when it releases).", "Keep your teeth lightly apart and your jaw still so the tongue does the work, not the jaw.", "A spoon or clean finger on the tongue gives you something to push against if the movement feels weak."],
   steps:()=>[
    {word:'Slide',reps:10,parts:[{cue:'Slide back',sub:'Tip behind your upper front teeth, then slide it back along the roof of your mouth.',dur:3,tick:1,say:'Tongue slides. Tip behind your top teeth, slide it back.',pose:(f)=>pose({t:f<.2?T.tipUp:f<.75?mix(T.tipUp,T.tipBack,(f-.2)/.55):mix(T.tipBack,T.tipUp,(f-.75)/.25),ni:.4})}]},
    {word:'Press',reps:1,parts:[{cue:'Get ready',sub:'Next: press your whole tongue up.',dur:3,say:'Get ready to press.',pose:()=>pose({})},
@@ -228,6 +237,7 @@ const EX=[
  {id:'puff',name:'Cheek back-pressure puff',targets:'Soft palate and cheeks working together',setWord:'Set',
   how:['Sit up straight and take a deep breath in through your nose.','Puff your cheeks full of air and push it hard against tightly closed lips (or blow into a narrow straw).','Hold 5 seconds while you keep breathing calmly through your nose. 5 reps.'],
   sets:()=>S.sets.puff,
+  tips:["If breathing through your nose with puffed cheeks is hard, start with 2 to 3 second holds and build up to 5.", "Air leaking out of your nose means the soft palate isn't sealing yet. Slow down and it gets easier with practice.", "For more challenge, blow into a narrow coffee stirrer straw or an uninflated balloon.", "This is a gentle version of didgeridoo playing, which a 2006 clinical trial found reduced snoring and daytime sleepiness."],
   steps:()=>[
    {word:'Puff',reps:5,parts:[
      {cue:'Breathe in',sub:'Deep breath in through your nose.',dur:3,say:'Breathe in through your nose.',pose:()=>pose({front:1,ni:1})},
@@ -236,6 +246,7 @@ const EX=[
  {id:'hum',name:'Resonant nasal humming',targets:'Nasal airway, best before bed',setWord:'Round',
   how:['Sit calmly and breathe in slowly through your nose.','Lips closed, hum a low, gentle mmm for 6 to 10 seconds until you feel a buzz in your nose and cheeks.','5 hums in a row, then rest quietly for 3 minutes. Optionally one more round.'],
   sets:()=>S.humRounds,
+  tips:["Hum low. A lower pitch makes a stronger buzz in your nose and cheeks.", "Keep your lips gently closed and your teeth slightly apart so the sound resonates instead of getting trapped.", "If your nose is blocked, rinse with saline first. Humming needs air moving through the nose.", "Do this one last, right before bed, so your nasal airway is open as you fall asleep."],
   steps:(last)=>{const s=[{word:'Hum',reps:5,parts:[
      {cue:'Breathe in',sub:'Slow breath in through your nose.',dur:4,say:'Breathe in slowly.',pose:()=>pose({ni:1})},
      {cue:'Mmmmm',sub:'Low, gentle hum. Feel the buzz in your nose and cheeks.',dur:()=>S.hum,say:'Hum.',pose:()=>pose({no:1,vn:1})}]}];
@@ -341,7 +352,7 @@ let sel='vowel';
 function renderHome(){
  $('#list').innerHTML=EX.map((e,i)=>`<div class="row" role="button" tabindex="0" data-id="${e.id}" aria-pressed="${e.id===sel}"><span class="num ${doneToday(e.id)?'done':''}">${doneToday(e.id)?'✓':i+1}</span><span><b>${esc(e.name)}</b><small><span class="t">${esc(e.targets)} · </span>about ${Math.max(1,estimate([e.id]))} min</small></span><button class="go" data-start="${e.id}" aria-label="Start ${esc(e.name)}">Start</button></div>`).join('');
  $('#startAll').textContent=`Start full session · about ${estimate(EX.map(e=>e.id))} min`;
- const e=byId[sel];$('#pvHow').innerHTML=e.how.map(h=>`<li>${esc(h)}</li>`).join('');
+ const e=byId[sel];$('#pvHow').innerHTML=e.how.map(h=>`<li>${esc(h)}</li>`).join('');$('#pvTips').innerHTML=e.tips.map(h=>`<li>${esc(h)}</li>`).join('');
  // streak and grid
  let n=0;const now=new Date();for(let i=0;i<400;i++){const d=new Date(now);d.setDate(now.getDate()-i);if(dayScore(dayKey(d))>0)n++;else if(i>0)break}
  $('#streakN').textContent=n;
@@ -386,7 +397,7 @@ function start(ids){
 function enter(){
  const p=P.ph[P.i];P.t=0;P.lastTick=-1;
  $('#plName').textContent=p.e.name;
- $('#plCue').textContent=p.p.cue;$('#plSub').textContent=p.p.sub;
+ $('#plCue').textContent=p.p.cue;$('#plSub').textContent=p.p.sub;$('#plTip').textContent='Tip: '+p.e.tips[(p.s+(p.si||0))%p.e.tips.length];
  const chips=[`${p.e.setWord} ${p.s+1} of ${p.n}`];if(!p.rest&&p.st.reps>1)chips.push(`${p.st.word} ${p.r+1} of ${p.st.reps}`);else if(!p.rest)chips.push(p.st.word);
  $('#plCount').innerHTML=chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('');
  if(p.firstOfStep||p.rest||(p.p.say&&!p.p.tick))say(p.p.say);
