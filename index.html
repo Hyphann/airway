@@ -212,8 +212,8 @@ const pose=o=>Object.assign({},base,o);
 const breathe=(t,per)=>{const s=Math.sin(t*2*Math.PI/per);return{ni:Math.max(0,s),no:Math.max(0,-s)}};
 
 /* ---------- exercises ---------- */
-const DEF={rest:15,ah:8,hum:8,humRest:180,humRounds:1,sets:{vowel:3,tongue:1,puff:1},voice:true,beep:true};
-let S=Object.assign({},DEF,store.get('airway.settings',{}));S.sets=Object.assign({},DEF.sets,S.sets||{});
+const DEF={rest:15,ah:8,hum:8,humRest:180,humRounds:1,sets:{vowel:3,tongue:3,puff:1},voice:true,beep:true,v:2};
+let S=Object.assign({},DEF,store.get('airway.settings',{}));S.sets=Object.assign({},DEF.sets,S.sets||{});if((S.v||1)<2){if(S.sets.tongue===1)S.sets.tongue=3;S.v=2}
 const EX=[
  {id:'vowel',name:'Soft palate vowel lift',targets:'Soft palate and uvula',setWord:'Set',
   how:['Open wide and say AH in 10 short, strong bursts. Lift the back of the roof of your mouth, like the start of a yawn.','Take a breath, then hold one long, forceful AH while keeping the back lifted.','3 sets.'],
@@ -225,7 +225,7 @@ const EX=[
      {cue:'Breathe in',sub:'Get ready for one long AH.',dur:3,say:'Breathe in.',pose:()=>pose({ni:1})},
      {cue:'AHHHH',sub:'Hold one long, forceful AH. Keep the back of your mouth lifted tight.',dur:()=>S.ah,say:'Long ah. Keep it lifted.',pose:()=>pose({t:T.low,jaw:7,p:PAL.lift,mo:1,vm:1})}]}]},
  {id:'tongue',name:'Tongue roof press and slide',targets:'Tongue muscles, to keep it up and forward',setWord:'Round',
-  how:['Tip behind your upper front teeth, then slide it backward along the roof of your mouth as far as it goes. 10 times.','Flatten your whole tongue up against the roof of your mouth, lips closed, and push up hard for 10 seconds.','Tip touching your bottom front teeth, push the back of your tongue down for 5 seconds.','All day: rest your tongue gently suctioned to the roof of your mouth, lips closed.'],
+  how:['Tip behind your upper front teeth, then slide it backward along the roof of your mouth as far as it goes. 10 times.','Flatten your whole tongue up against the roof of your mouth, lips closed, and push up hard for 10 seconds.','Tip touching your bottom front teeth, push the back of your tongue down for 5 seconds.','3 rounds.','All day: rest your tongue gently suctioned to the roof of your mouth, lips closed.'],
   sets:()=>S.sets.tongue,
   tips:["Go slowly on the slide and keep the tip in contact with the roof of your mouth the whole way.", "On the press, think suction: if you open your mouth slightly the tongue should stay stuck up (you may hear a click when it releases).", "Keep your teeth lightly apart and your jaw still so the tongue does the work, not the jaw.", "A spoon or clean finger on the tongue gives you something to push against if the movement feels weak."],
   steps:()=>[
